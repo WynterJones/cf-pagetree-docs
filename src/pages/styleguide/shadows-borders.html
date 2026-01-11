@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- include:_head.html -->
+  <title>Shadows & Borders - CF2 Page Tree Docs</title>
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <!-- include:_header.html -->
+
+  <div class="layout">
+    <!-- include:_sidebar.html -->
+
+    <main class="content">
+      <article>
+        <h1>Shadows & Borders</h1>
+        <p class="lead">Three styles each for shadows, borders, and corner radii.</p>
+
+        <section id="shadows">
+          <h2>Shadow Styles</h2>
+          <p>Apply shadows using <code>data-style-guide-shadow</code>:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>Attribute</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Style 1 (Light)</td>
+                <td><code>data-style-guide-shadow="style1"</code></td>
+              </tr>
+              <tr>
+                <td>Style 2 (Medium)</td>
+                <td><code>data-style-guide-shadow="style2"</code></td>
+              </tr>
+              <tr>
+                <td>Style 3 (Heavy)</td>
+                <td><code>data-style-guide-shadow="style3"</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Shadow JSON Structure</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "params": {
+    "--style-box-shadow-distance-x": 0,
+    "--style-box-shadow-distance-y": 4,
+    "--style-box-shadow-blur": 12,
+    "--style-box-shadow-spread": 0,
+    "--style-box-shadow-color": "rgba(0, 0, 0, 0.1)",
+    "--style-box-shadow-distance-x--unit": "px",
+    "--style-box-shadow-distance-y--unit": "px",
+    "--style-box-shadow-blur--unit": "px",
+    "--style-box-shadow-spread--unit": "px"
+  },
+  "attrs": {
+    "data-skip-shadow-settings": "false"
+  }
+}</code></pre>
+          </div>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>--style-box-shadow-distance-x</code></td>
+                <td>Horizontal offset</td>
+              </tr>
+              <tr>
+                <td><code>--style-box-shadow-distance-y</code></td>
+                <td>Vertical offset</td>
+              </tr>
+              <tr>
+                <td><code>--style-box-shadow-blur</code></td>
+                <td>Blur radius</td>
+              </tr>
+              <tr>
+                <td><code>--style-box-shadow-spread</code></td>
+                <td>Spread radius</td>
+              </tr>
+              <tr>
+                <td><code>--style-box-shadow-color</code></td>
+                <td>Shadow color (with alpha)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="borders">
+          <h2>Border Styles</h2>
+          <p>Apply borders using <code>data-style-guide-border</code>:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>Attribute</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Style 1</td>
+                <td><code>data-style-guide-border="style1"</code></td>
+              </tr>
+              <tr>
+                <td>Style 2</td>
+                <td><code>data-style-guide-border="style2"</code></td>
+              </tr>
+              <tr>
+                <td>Style 3</td>
+                <td><code>data-style-guide-border="style3"</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Border JSON Structure</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "params": {
+    "--style-border-style": "solid",
+    "--style-border-width": 1,
+    "--style-border-width--unit": "px",
+    "--style-border-color": "#e2e8f0"
+  }
+}</code></pre>
+          </div>
+
+          <h3>Border Style Values</h3>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>solid</code></td>
+                <td>Solid line</td>
+              </tr>
+              <tr>
+                <td><code>dashed</code></td>
+                <td>Dashed line</td>
+              </tr>
+              <tr>
+                <td><code>dotted</code></td>
+                <td>Dotted line</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="corners">
+          <h2>Corner Styles</h2>
+          <p>Apply corner radius using <code>data-style-guide-corner</code>:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>Attribute</th>
+                <th>Typical Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Style 1 (Small)</td>
+                <td><code>data-style-guide-corner="style1"</code></td>
+                <td>4-6px radius</td>
+              </tr>
+              <tr>
+                <td>Style 2 (Medium)</td>
+                <td><code>data-style-guide-corner="style2"</code></td>
+                <td>8-12px radius</td>
+              </tr>
+              <tr>
+                <td>Style 3 (Large)</td>
+                <td><code>data-style-guide-corner="style3"</code></td>
+                <td>16-24px radius</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Corner JSON Structure</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "attrs": {
+    "style": { "border-radius": 8 },
+    "data-skip-corners-settings": "false"
+  },
+  "params": {
+    "border-radius--unit": "px"
+  }
+}</code></pre>
+          </div>
+
+          <h3>Separate Corner Radii</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "attrs": {
+    "style": {
+      "border-top-left-radius": 16,
+      "border-top-right-radius": 16,
+      "border-bottom-left-radius": 0,
+      "border-bottom-right-radius": 0
+    }
+  },
+  "params": {
+    "separate-corners": true,
+    "border-top-left-radius--unit": "px",
+    "border-top-right-radius--unit": "px",
+    "border-bottom-left-radius--unit": "px",
+    "border-bottom-right-radius--unit": "px"
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="data-skip">
+          <h2>data-skip-* Attributes</h2>
+          <p>Set these to <code>"false"</code> to enable CF editor panels:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>data-skip-shadow-settings</code></td>
+                <td>Enable shadow settings panel</td>
+              </tr>
+              <tr>
+                <td><code>data-skip-corners-settings</code></td>
+                <td>Enable corner radius panel</td>
+              </tr>
+              <tr>
+                <td><code>data-skip-background-settings</code></td>
+                <td>Enable background panel</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- include:_footer.html -->
+</body>
+</html>

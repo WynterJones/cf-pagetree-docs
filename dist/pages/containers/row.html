@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/assets/favicon-B74tNeb-.png">
+<link rel="apple-touch-icon" href="/assets/favicon-B74tNeb-.png">
+
+<!-- Open Graph / Social Share -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClickFunnels Page Tree Documentation">
+<meta property="og:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta property="og:image" content="/images/bg.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClickFunnels Page Tree Documentation">
+<meta name="twitter:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta name="twitter:image" content="/images/bg.png">
+
+<!-- Stylesheets -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+  <title>RowContainer - CF2 Page Tree Docs</title>
+  <script type="module" crossorigin src="/assets/main-CII3pXvQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CkoleevD.css">
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="6" fill="#3b82f6"/>
+        <path d="M8 10h16v2H8v-2zm0 5h12v2H8v-2zm0 5h8v2H8v-2z" fill="white"/>
+      </svg>
+      <span>ClickFunnels Page Tree</span>
+    </a>
+    <nav class="header-nav">
+      <a href="/pages/getting-started.html">Getting Started</a>
+      <a href="/pages/elements/">Elements</a>
+      <a href="/pages/styleguide/">Styleguide</a>
+    </nav>
+    <button class="mobile-menu-btn" aria-label="Toggle menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+
+  <div class="layout">
+    <aside class="sidebar">
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-title">FunnelWind</div>
+      <a href="/" class="nav-link">Overview</a>
+      <a href="/pages/pagetree-parser.html" class="nav-link">cf-pagetree-parser</a>
+      <a href="https://www.npmjs.com/package/cf-elements" target="_blank" class="nav-link">cf-elements ↗</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Page Tree Docs</div>
+      <a href="/pages/getting-started.html" class="nav-link">Getting Started</a>
+      <a href="/pages/page-structure.html" class="nav-link">Page Structure</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Containers</div>
+      <a href="/pages/containers/index.html" class="nav-link">Overview</a>
+      <a href="/pages/containers/section.html" class="nav-link">SectionContainer</a>
+      <a href="/pages/containers/row.html" class="nav-link">RowContainer</a>
+      <a href="/pages/containers/column.html" class="nav-link">ColContainer</a>
+      <a href="/pages/containers/flex.html" class="nav-link">FlexContainer</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Elements</div>
+      <a href="/pages/elements/index.html" class="nav-link">Overview</a>
+      <a href="/pages/elements/text.html" class="nav-link">Text Elements</a>
+      <a href="/pages/elements/button.html" class="nav-link">Button</a>
+      <a href="/pages/elements/image.html" class="nav-link">Image</a>
+      <a href="/pages/elements/video.html" class="nav-link">Video</a>
+      <a href="/pages/elements/input.html" class="nav-link">Form Inputs</a>
+      <a href="/pages/elements/list.html" class="nav-link">BulletList</a>
+      <a href="/pages/elements/divider.html" class="nav-link">Divider</a>
+      <a href="/pages/elements/icon.html" class="nav-link">Icon</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Styleguide</div>
+      <a href="/pages/styleguide/index.html" class="nav-link">Overview</a>
+      <a href="/pages/styleguide/colors.html" class="nav-link">Color System</a>
+      <a href="/pages/styleguide/typography.html" class="nav-link">Typography</a>
+      <a href="/pages/styleguide/buttons.html" class="nav-link">Button Styles</a>
+      <a href="/pages/styleguide/shadows-borders.html" class="nav-link">Shadows & Borders</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Advanced</div>
+      <a href="/pages/advanced/animations.html" class="nav-link">Animations</a>
+      <a href="/pages/advanced/mobile.html" class="nav-link">Mobile Settings</a>
+      <a href="/pages/advanced/popups.html" class="nav-link">Popups</a>
+    </div>
+  </nav>
+</aside>
+
+
+    <main class="content">
+      <article>
+        <h1>RowContainer/V1</h1>
+        <p class="lead">Horizontal containers with fixed widths that hold columns. Must be inside a SectionContainer.</p>
+
+        <section id="basic-structure">
+          <h2>Basic Structure</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "RowContainer/V1",
+  "id": "6Z-xxxxx-0",
+  "version": 0,
+  "parentId": "section-id",
+  "fractionalIndex": "a0",
+  "attrs": {
+    "style": { "width": "1170px" }
+  },
+  "params": {},
+  "children": []
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="widths">
+          <h2>Common Widths</h2>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Width</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>1170px</code></td>
+                <td>Standard wide layout (default)</td>
+              </tr>
+              <tr>
+                <td><code>960px</code></td>
+                <td>Medium width layout</td>
+              </tr>
+              <tr>
+                <td><code>800px</code></td>
+                <td>Narrow layout</td>
+              </tr>
+              <tr>
+                <td><code>100%</code></td>
+                <td>Full width of parent</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="info-box tip">
+            <span class="icon">i</span>
+            <div>
+              <strong>Tip:</strong> Use percentage width units when you want the row to be responsive to the section width.
+            </div>
+          </div>
+        </section>
+
+        <section id="full-example">
+          <h2>Full Example</h2>
+          <p>Row with background and spacing:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "RowContainer/V1",
+  "id": "6Z-RoWaB-0",
+  "version": 0,
+  "parentId": "6Z-SeCti-0",
+  "fractionalIndex": "a0",
+  "attrs": {
+    "style": {
+      "width": "1170px",
+      "padding-top": 20,
+      "padding-bottom": 20,
+      "margin-top": 0
+    },
+    "data-skip-background-settings": "false",
+    "data-skip-shadow-settings": "false",
+    "data-skip-corners-settings": "false"
+  },
+  "params": {
+    "padding-top--unit": "px",
+    "padding-bottom--unit": "px",
+    "margin-top--unit": "px",
+    "--style-padding-horizontal": 15,
+    "--style-padding-horizontal--unit": "px",
+    "--style-background-color": "transparent"
+  },
+  "children": [
+    {
+      "type": "ColContainer/V1",
+      "id": "6Z-CoLaB-0",
+      "version": 0,
+      "parentId": "6Z-RoWaB-0",
+      "fractionalIndex": "a0",
+      "params": { "mdNum": 12, "colDirection": "left" },
+      "children": []
+    }
+  ]
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="column-layout">
+          <h2>Column Layouts</h2>
+          <p>Rows contain ColContainer children. Common column configurations:</p>
+
+          <h3>Single Column (100%)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "children": [
+    { "type": "ColContainer/V1", "params": { "mdNum": 12 } }
+  ]
+}</code></pre>
+          </div>
+
+          <h3>Two Columns (50/50)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "children": [
+    { "type": "ColContainer/V1", "params": { "mdNum": 6 }, "fractionalIndex": "a0" },
+    { "type": "ColContainer/V1", "params": { "mdNum": 6 }, "fractionalIndex": "a1" }
+  ]
+}</code></pre>
+          </div>
+
+          <h3>Three Columns (33/33/33)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "children": [
+    { "type": "ColContainer/V1", "params": { "mdNum": 4 }, "fractionalIndex": "a0" },
+    { "type": "ColContainer/V1", "params": { "mdNum": 4 }, "fractionalIndex": "a1" },
+    { "type": "ColContainer/V1", "params": { "mdNum": 4 }, "fractionalIndex": "a2" }
+  ]
+}</code></pre>
+          </div>
+
+          <h3>Sidebar Layout (25/75)</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "children": [
+    { "type": "ColContainer/V1", "params": { "mdNum": 3 }, "fractionalIndex": "a0" },
+    { "type": "ColContainer/V1", "params": { "mdNum": 9 }, "fractionalIndex": "a1" }
+  ]
+}</code></pre>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p>ClickFunnels Page Tree Documentation</p>
+    <p class="footer-meta">Reference for building CF2 pages programmatically via JSON</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" defer></script>
+
+</body>
+</html>

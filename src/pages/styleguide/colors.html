@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- include:_head.html -->
+  <title>Color System - CF2 Page Tree Docs</title>
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <!-- include:_header.html -->
+
+  <div class="layout">
+    <!-- include:_sidebar.html -->
+
+    <main class="content">
+      <article>
+        <h1>Color System</h1>
+        <p class="lead">CF2 uses 8 base colors with 5 paint-color themes for consistent color management across sections.</p>
+
+        <section id="base-colors">
+          <h2>Base Colors (8 total)</h2>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Color ID</th>
+                <th>CSS Variable</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>342</td>
+                <td><code>--color-6Z-OmQDb-342</code></td>
+                <td>Background: Lightest</td>
+              </tr>
+              <tr>
+                <td>343</td>
+                <td><code>--color-6Z-OmQDb-343</code></td>
+                <td>Background: Light</td>
+              </tr>
+              <tr>
+                <td>344</td>
+                <td><code>--color-6Z-OmQDb-344</code></td>
+                <td>Background: Dark</td>
+              </tr>
+              <tr>
+                <td>345</td>
+                <td><code>--color-6Z-OmQDb-345</code></td>
+                <td>Background: Darkest</td>
+              </tr>
+              <tr>
+                <td>346</td>
+                <td><code>--color-6Z-OmQDb-346</code></td>
+                <td>Background: Colored (accent)</td>
+              </tr>
+              <tr>
+                <td>347</td>
+                <td><code>--color-6Z-OmQDb-347</code></td>
+                <td>Content: Text</td>
+              </tr>
+              <tr>
+                <td>348</td>
+                <td><code>--color-6Z-OmQDb-348</code></td>
+                <td>Content: Primary</td>
+              </tr>
+              <tr>
+                <td>349</td>
+                <td><code>--color-6Z-OmQDb-349</code></td>
+                <td>Content: Secondary</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="paint-colors">
+          <h2>Paint-Color Themes</h2>
+          <p>Each theme defines which colors to use for content on that background:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Theme</th>
+                <th>Background</th>
+                <th>Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>lightest</code></td>
+                <td>Lightest (342)</td>
+                <td>Light backgrounds (white/cream)</td>
+              </tr>
+              <tr>
+                <td><code>light</code></td>
+                <td>Light (343)</td>
+                <td>Slightly tinted backgrounds</td>
+              </tr>
+              <tr>
+                <td><code>colored</code></td>
+                <td>Colored (346)</td>
+                <td>Brand/accent colored sections</td>
+              </tr>
+              <tr>
+                <td><code>dark</code></td>
+                <td>Dark (344)</td>
+                <td>Dark backgrounds</td>
+              </tr>
+              <tr>
+                <td><code>darkest</code></td>
+                <td>Darkest (345)</td>
+                <td>Very dark/black backgrounds</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="usage">
+          <h2>Usage</h2>
+          <p>Apply a paint-color theme to a SectionContainer:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "SectionContainer/V1",
+  "attrs": {
+    "data-paint-colors": "lightest"
+  }
+}</code></pre>
+          </div>
+
+          <p>No <code>data-paint-colors</code> means no theme applied (use <code>"none"</code> explicitly if needed).</p>
+        </section>
+
+        <section id="theme-content">
+          <h2>Theme Content Colors</h2>
+          <p>Each paint-color theme can configure colors for:</p>
+
+          <ul>
+            <li>Headline color</li>
+            <li>Subheadline color</li>
+            <li>Content/body text color</li>
+            <li>Link color</li>
+            <li>Icon color</li>
+            <li>Bullet list icon color</li>
+          </ul>
+
+          <div class="info-box tip">
+            <span class="icon">i</span>
+            <div>
+              <strong>Tip:</strong> Use contrasting text colors for dark vs light backgrounds. The styleguide automatically handles this based on the theme.
+            </div>
+          </div>
+        </section>
+
+        <section id="example">
+          <h2>Full Example</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "SectionContainer/V1",
+  "attrs": {
+    "data-paint-colors": "dark",
+    "className": "fullContainer"
+  },
+  "params": {
+    "--style-background-color": "var(--color-6Z-OmQDb-344)"
+  },
+  "children": [
+    {
+      "type": "Headline/V1",
+      "selectors": {
+        ".elHeadline": {
+          "attrs": {
+            "data-style-guide-headline": "l",
+            "style": {
+              "color": "var(--color-6Z-OmQDb-342)"
+            }
+          }
+        }
+      }
+    }
+  ]
+}</code></pre>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- include:_footer.html -->
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/assets/favicon-B74tNeb-.png">
+<link rel="apple-touch-icon" href="/assets/favicon-B74tNeb-.png">
+
+<!-- Open Graph / Social Share -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClickFunnels Page Tree Documentation">
+<meta property="og:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta property="og:image" content="/images/bg.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClickFunnels Page Tree Documentation">
+<meta name="twitter:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta name="twitter:image" content="/images/bg.png">
+
+<!-- Stylesheets -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+  <title>Form Inputs - CF2 Page Tree Docs</title>
+  <script type="module" crossorigin src="/assets/main-CII3pXvQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CkoleevD.css">
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="6" fill="#3b82f6"/>
+        <path d="M8 10h16v2H8v-2zm0 5h12v2H8v-2zm0 5h8v2H8v-2z" fill="white"/>
+      </svg>
+      <span>ClickFunnels Page Tree</span>
+    </a>
+    <nav class="header-nav">
+      <a href="/pages/getting-started.html">Getting Started</a>
+      <a href="/pages/elements/">Elements</a>
+      <a href="/pages/styleguide/">Styleguide</a>
+    </nav>
+    <button class="mobile-menu-btn" aria-label="Toggle menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+
+  <div class="layout">
+    <aside class="sidebar">
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-title">FunnelWind</div>
+      <a href="/" class="nav-link">Overview</a>
+      <a href="/pages/pagetree-parser.html" class="nav-link">cf-pagetree-parser</a>
+      <a href="https://www.npmjs.com/package/cf-elements" target="_blank" class="nav-link">cf-elements ↗</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Page Tree Docs</div>
+      <a href="/pages/getting-started.html" class="nav-link">Getting Started</a>
+      <a href="/pages/page-structure.html" class="nav-link">Page Structure</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Containers</div>
+      <a href="/pages/containers/index.html" class="nav-link">Overview</a>
+      <a href="/pages/containers/section.html" class="nav-link">SectionContainer</a>
+      <a href="/pages/containers/row.html" class="nav-link">RowContainer</a>
+      <a href="/pages/containers/column.html" class="nav-link">ColContainer</a>
+      <a href="/pages/containers/flex.html" class="nav-link">FlexContainer</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Elements</div>
+      <a href="/pages/elements/index.html" class="nav-link">Overview</a>
+      <a href="/pages/elements/text.html" class="nav-link">Text Elements</a>
+      <a href="/pages/elements/button.html" class="nav-link">Button</a>
+      <a href="/pages/elements/image.html" class="nav-link">Image</a>
+      <a href="/pages/elements/video.html" class="nav-link">Video</a>
+      <a href="/pages/elements/input.html" class="nav-link">Form Inputs</a>
+      <a href="/pages/elements/list.html" class="nav-link">BulletList</a>
+      <a href="/pages/elements/divider.html" class="nav-link">Divider</a>
+      <a href="/pages/elements/icon.html" class="nav-link">Icon</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Styleguide</div>
+      <a href="/pages/styleguide/index.html" class="nav-link">Overview</a>
+      <a href="/pages/styleguide/colors.html" class="nav-link">Color System</a>
+      <a href="/pages/styleguide/typography.html" class="nav-link">Typography</a>
+      <a href="/pages/styleguide/buttons.html" class="nav-link">Button Styles</a>
+      <a href="/pages/styleguide/shadows-borders.html" class="nav-link">Shadows & Borders</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Advanced</div>
+      <a href="/pages/advanced/animations.html" class="nav-link">Animations</a>
+      <a href="/pages/advanced/mobile.html" class="nav-link">Mobile Settings</a>
+      <a href="/pages/advanced/popups.html" class="nav-link">Popups</a>
+    </div>
+  </nav>
+</aside>
+
+
+    <main class="content">
+      <article>
+        <h1>Form Inputs</h1>
+        <p class="lead">Input, Textarea, Select, and Checkbox form fields with validation support.</p>
+
+        <section id="constraints">
+          <h2>Important Constraints</h2>
+
+          <div class="info-box warning">
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10s10-4.477 10-10S17.523 2 12 2m1 15h-2v-2h2zm0-4h-2l-.5-6h3z"/></svg></span>
+            <div>
+              <strong>No placeholder text:</strong> Input, TextArea, and SelectBox do NOT support placeholder text. Use a Paragraph/V1 element above as a label instead.
+            </div>
+          </div>
+
+          <div class="info-box warning">
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10s10-4.477 10-10S17.523 2 12 2m1 15h-2v-2h2zm0-4h-2l-.5-6h3z"/></svg></span>
+            <div>
+              <strong>No label elements:</strong> CF2 doesn't use HTML <code>&lt;label&gt;</code> tags. Use Paragraph/V1 for form field labels.
+            </div>
+          </div>
+        </section>
+
+        <section id="input">
+          <h2>Input/V1</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Input/V1",
+  "id": "6Z-InpEx-0",
+  "version": 0,
+  "parentId": "6Z-Parent-0",
+  "fractionalIndex": "a0",
+  "attrs": {
+    "type": "email"
+  },
+  "params": {
+    "label": "Email",
+    "type": "email",
+    "--style-background-color": "#ffffff"
+  },
+  "selectors": {
+    ".elInput": {
+      "attrs": {
+        "name": "email",
+        "type": "email",
+        "className": "required1"
+      }
+    },
+    ".inputHolder, .borderHolder": {
+      "attrs": {
+        "style": {
+          "padding-top": 12,
+          "padding-bottom": 12
+        }
+      },
+      "params": {
+        "--style-padding-horizontal": 12,
+        "--style-padding-horizontal--unit": "px",
+        "--style-border-width": 1,
+        "--style-border-width--unit": "px",
+        "--style-border-style": "solid",
+        "--style-border-color": "rgba(0, 0, 0, 0.2)"
+      }
+    },
+    "&.elFormItemWrapper, .inputHolder, .borderHolder": {
+      "attrs": {
+        "style": { "border-radius": 4 },
+        "data-skip-corners-settings": "false"
+      },
+      "params": {
+        "border-radius--unit": "px"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="input-types">
+          <h2>Input Types and Names</h2>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Input Type</th>
+                <th>Name</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>email</code></td>
+                <td><code>email</code></td>
+                <td>Email address field</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td><code>full_name</code></td>
+                <td>Full name field</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td><code>first_name</code></td>
+                <td>First name field</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td><code>last_name</code></td>
+                <td>Last name field</td>
+              </tr>
+              <tr>
+                <td><code>tel</code></td>
+                <td><code>phone_number</code></td>
+                <td>Phone number field</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="validation">
+          <h2>Validation Classes</h2>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>required1</code></td>
+                <td>Field is required</td>
+              </tr>
+              <tr>
+                <td><code>required0</code></td>
+                <td>Field is optional</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="textarea">
+          <h2>Textarea/V1</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Textarea/V1",
+  "id": "6Z-TxtAr-0",
+  "version": 0,
+  "parentId": "6Z-Parent-0",
+  "fractionalIndex": "a0",
+  "params": {
+    "label": "Message",
+    "--style-background-color": "#ffffff"
+  },
+  "selectors": {
+    ".elTextarea": {
+      "attrs": {
+        "name": "message",
+        "className": "required1"
+      }
+    },
+    ".inputHolder, .borderHolder": {
+      "attrs": {
+        "style": { "padding-top": 12, "padding-bottom": 12 }
+      },
+      "params": {
+        "--style-padding-horizontal": 12,
+        "--style-border-width": 1,
+        "--style-border-style": "solid",
+        "--style-border-color": "rgba(0, 0, 0, 0.2)"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="select">
+          <h2>Select/V1</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Select/V1",
+  "id": "6Z-SelEx-0",
+  "version": 0,
+  "parentId": "6Z-Parent-0",
+  "fractionalIndex": "a0",
+  "params": {
+    "label": "Select Option",
+    "--style-background-color": "#ffffff"
+  },
+  "selectors": {
+    ".elSelect": {
+      "attrs": {
+        "name": "selection",
+        "className": "required1"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="checkbox">
+          <h2>Checkbox/V1</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Checkbox/V1",
+  "id": "6Z-ChkEx-0",
+  "version": 0,
+  "parentId": "6Z-Parent-0",
+  "fractionalIndex": "a0",
+  "selectors": {
+    ".elCheckbox": {
+      "attrs": {
+        "name": "agree_terms",
+        "className": "required1"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p>ClickFunnels Page Tree Documentation</p>
+    <p class="footer-meta">Reference for building CF2 pages programmatically via JSON</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" defer></script>
+
+</body>
+</html>

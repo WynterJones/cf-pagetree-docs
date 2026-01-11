@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- include:_head.html -->
+  <title>Mobile Settings - CF2 Page Tree Docs</title>
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <!-- include:_header.html -->
+
+  <div class="layout">
+    <!-- include:_sidebar.html -->
+
+    <main class="content">
+      <article>
+        <h1>Mobile Settings</h1>
+        <p class="lead">Responsive styling using media queries in the selectors object.</p>
+
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>CF2 uses <code>@media (max-width: 770px)</code> selectors to define mobile-specific styles. These are nested inside the element's <code>selectors</code> object.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "SectionContainer/V1",
+  "selectors": {
+    "@media (max-width: 770px)": {
+      "params": {
+        "margin-top--unit": "px",
+        "padding-top--unit": "px",
+        "padding-bottom--unit": "px",
+        "--style-padding-horizontal": 25,
+        "--style-padding-horizontal--unit": "px"
+      },
+      "attrs": {
+        "style": {
+          "margin-top": 5,
+          "padding-top": 30,
+          "padding-bottom": 26
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="breakpoint">
+          <h2>Breakpoint</h2>
+          <p>CF2 uses a single breakpoint:</p>
+          <div class="info-box note">
+            <span class="icon">i</span>
+            <div>
+              <strong>Mobile breakpoint:</strong> <code>max-width: 770px</code>
+            </div>
+          </div>
+        </section>
+
+        <section id="common-patterns">
+          <h2>Common Patterns</h2>
+
+          <h3>Adjusting Padding</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "selectors": {
+    "@media (max-width: 770px)": {
+      "params": {
+        "--style-padding-horizontal": 15,
+        "--style-padding-horizontal--unit": "px",
+        "padding-top--unit": "px",
+        "padding-bottom--unit": "px"
+      },
+      "attrs": {
+        "style": {
+          "padding-top": 20,
+          "padding-bottom": 20
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <h3>Changing Font Sizes</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Headline/V1",
+  "selectors": {
+    ".elHeadline": {
+      "attrs": {
+        "style": { "font-size": 48 }
+      },
+      "params": { "font-size--unit": "px" }
+    },
+    "@media (max-width: 770px)": {
+      "selectors": {
+        ".elHeadline": {
+          "attrs": {
+            "style": { "font-size": 28 }
+          },
+          "params": { "font-size--unit": "px" }
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <h3>Full-width Button on Mobile</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Button/V1",
+  "selectors": {
+    "@media (max-width: 770px)": {
+      "params": {
+        "margin-top--unit": "px"
+      },
+      "attrs": {
+        "style": { "margin-top": 25 }
+      },
+      "selectors": {
+        ".elButton": {
+          "params": {
+            "width--unit": "%",
+            "--style-padding-vertical": 20,
+            "--style-padding-vertical--unit": "px"
+          },
+          "attrs": {
+            "style": { "width": 100 }
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <h3>Mobile Icon Size</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Icon/V1",
+  "selectors": {
+    ".fa_icon": {
+      "attrs": {
+        "style": { "font-size": 80 }
+      }
+    },
+    "@media (max-width: 770px)": {
+      "selectors": {
+        ".fa_icon": {
+          "params": { "font-size--unit": "px" },
+          "attrs": {
+            "style": { "font-size": 48 }
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="visibility">
+          <h2>Show/Hide on Device</h2>
+          <p>Use <code>data-show-only</code> to show elements only on specific devices:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "SectionContainer/V1",
+  "attrs": {
+    "data-show-only": "desktop"
+  }
+}</code></pre>
+          </div>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Visibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>desktop</code></td>
+                <td>Show only on desktop</td>
+              </tr>
+              <tr>
+                <td><code>mobile</code></td>
+                <td>Show only on mobile</td>
+              </tr>
+              <tr>
+                <td>(omit)</td>
+                <td>Show on both</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="flex-mobile">
+          <h2>FlexContainer Mobile</h2>
+          <p>Change flex direction and layout on mobile:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "FlexContainer/V1",
+  "attrs": {
+    "className": "elFlexWrap elFlexWrapMobile",
+    "style": {
+      "flex-direction": "row"
+    }
+  },
+  "selectors": {
+    "@media (max-width: 770px)": {
+      "attrs": {
+        "style": {
+          "flex-direction": "column",
+          "gap": 0.5
+        }
+      },
+      "params": {
+        "gap--unit": "em"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- include:_footer.html -->
+</body>
+</html>

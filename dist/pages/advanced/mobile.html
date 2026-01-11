@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/assets/favicon-B74tNeb-.png">
+<link rel="apple-touch-icon" href="/assets/favicon-B74tNeb-.png">
+
+<!-- Open Graph / Social Share -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClickFunnels Page Tree Documentation">
+<meta property="og:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta property="og:image" content="/images/bg.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClickFunnels Page Tree Documentation">
+<meta name="twitter:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta name="twitter:image" content="/images/bg.png">
+
+<!-- Stylesheets -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+  <title>Mobile Settings - CF2 Page Tree Docs</title>
+  <script type="module" crossorigin src="/assets/main-CII3pXvQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CkoleevD.css">
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="6" fill="#3b82f6"/>
+        <path d="M8 10h16v2H8v-2zm0 5h12v2H8v-2zm0 5h8v2H8v-2z" fill="white"/>
+      </svg>
+      <span>ClickFunnels Page Tree</span>
+    </a>
+    <nav class="header-nav">
+      <a href="/pages/getting-started.html">Getting Started</a>
+      <a href="/pages/elements/">Elements</a>
+      <a href="/pages/styleguide/">Styleguide</a>
+    </nav>
+    <button class="mobile-menu-btn" aria-label="Toggle menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+
+  <div class="layout">
+    <aside class="sidebar">
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-title">FunnelWind</div>
+      <a href="/" class="nav-link">Overview</a>
+      <a href="/pages/pagetree-parser.html" class="nav-link">cf-pagetree-parser</a>
+      <a href="https://www.npmjs.com/package/cf-elements" target="_blank" class="nav-link">cf-elements ↗</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Page Tree Docs</div>
+      <a href="/pages/getting-started.html" class="nav-link">Getting Started</a>
+      <a href="/pages/page-structure.html" class="nav-link">Page Structure</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Containers</div>
+      <a href="/pages/containers/index.html" class="nav-link">Overview</a>
+      <a href="/pages/containers/section.html" class="nav-link">SectionContainer</a>
+      <a href="/pages/containers/row.html" class="nav-link">RowContainer</a>
+      <a href="/pages/containers/column.html" class="nav-link">ColContainer</a>
+      <a href="/pages/containers/flex.html" class="nav-link">FlexContainer</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Elements</div>
+      <a href="/pages/elements/index.html" class="nav-link">Overview</a>
+      <a href="/pages/elements/text.html" class="nav-link">Text Elements</a>
+      <a href="/pages/elements/button.html" class="nav-link">Button</a>
+      <a href="/pages/elements/image.html" class="nav-link">Image</a>
+      <a href="/pages/elements/video.html" class="nav-link">Video</a>
+      <a href="/pages/elements/input.html" class="nav-link">Form Inputs</a>
+      <a href="/pages/elements/list.html" class="nav-link">BulletList</a>
+      <a href="/pages/elements/divider.html" class="nav-link">Divider</a>
+      <a href="/pages/elements/icon.html" class="nav-link">Icon</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Styleguide</div>
+      <a href="/pages/styleguide/index.html" class="nav-link">Overview</a>
+      <a href="/pages/styleguide/colors.html" class="nav-link">Color System</a>
+      <a href="/pages/styleguide/typography.html" class="nav-link">Typography</a>
+      <a href="/pages/styleguide/buttons.html" class="nav-link">Button Styles</a>
+      <a href="/pages/styleguide/shadows-borders.html" class="nav-link">Shadows & Borders</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Advanced</div>
+      <a href="/pages/advanced/animations.html" class="nav-link">Animations</a>
+      <a href="/pages/advanced/mobile.html" class="nav-link">Mobile Settings</a>
+      <a href="/pages/advanced/popups.html" class="nav-link">Popups</a>
+    </div>
+  </nav>
+</aside>
+
+
+    <main class="content">
+      <article>
+        <h1>Mobile Settings</h1>
+        <p class="lead">Responsive styling using media queries in the selectors object.</p>
+
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>CF2 uses <code>@media (max-width: 770px)</code> selectors to define mobile-specific styles. These are nested inside the element's <code>selectors</code> object.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "SectionContainer/V1",
+  "selectors": {
+    "@media (max-width: 770px)": {
+      "params": {
+        "margin-top--unit": "px",
+        "padding-top--unit": "px",
+        "padding-bottom--unit": "px",
+        "--style-padding-horizontal": 25,
+        "--style-padding-horizontal--unit": "px"
+      },
+      "attrs": {
+        "style": {
+          "margin-top": 5,
+          "padding-top": 30,
+          "padding-bottom": 26
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="breakpoint">
+          <h2>Breakpoint</h2>
+          <p>CF2 uses a single breakpoint:</p>
+          <div class="info-box note">
+            <span class="icon">i</span>
+            <div>
+              <strong>Mobile breakpoint:</strong> <code>max-width: 770px</code>
+            </div>
+          </div>
+        </section>
+
+        <section id="common-patterns">
+          <h2>Common Patterns</h2>
+
+          <h3>Adjusting Padding</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "selectors": {
+    "@media (max-width: 770px)": {
+      "params": {
+        "--style-padding-horizontal": 15,
+        "--style-padding-horizontal--unit": "px",
+        "padding-top--unit": "px",
+        "padding-bottom--unit": "px"
+      },
+      "attrs": {
+        "style": {
+          "padding-top": 20,
+          "padding-bottom": 20
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <h3>Changing Font Sizes</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Headline/V1",
+  "selectors": {
+    ".elHeadline": {
+      "attrs": {
+        "style": { "font-size": 48 }
+      },
+      "params": { "font-size--unit": "px" }
+    },
+    "@media (max-width: 770px)": {
+      "selectors": {
+        ".elHeadline": {
+          "attrs": {
+            "style": { "font-size": 28 }
+          },
+          "params": { "font-size--unit": "px" }
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <h3>Full-width Button on Mobile</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Button/V1",
+  "selectors": {
+    "@media (max-width: 770px)": {
+      "params": {
+        "margin-top--unit": "px"
+      },
+      "attrs": {
+        "style": { "margin-top": 25 }
+      },
+      "selectors": {
+        ".elButton": {
+          "params": {
+            "width--unit": "%",
+            "--style-padding-vertical": 20,
+            "--style-padding-vertical--unit": "px"
+          },
+          "attrs": {
+            "style": { "width": 100 }
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <h3>Mobile Icon Size</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Icon/V1",
+  "selectors": {
+    ".fa_icon": {
+      "attrs": {
+        "style": { "font-size": 80 }
+      }
+    },
+    "@media (max-width: 770px)": {
+      "selectors": {
+        ".fa_icon": {
+          "params": { "font-size--unit": "px" },
+          "attrs": {
+            "style": { "font-size": 48 }
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="visibility">
+          <h2>Show/Hide on Device</h2>
+          <p>Use <code>data-show-only</code> to show elements only on specific devices:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "SectionContainer/V1",
+  "attrs": {
+    "data-show-only": "desktop"
+  }
+}</code></pre>
+          </div>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Visibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>desktop</code></td>
+                <td>Show only on desktop</td>
+              </tr>
+              <tr>
+                <td><code>mobile</code></td>
+                <td>Show only on mobile</td>
+              </tr>
+              <tr>
+                <td>(omit)</td>
+                <td>Show on both</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="flex-mobile">
+          <h2>FlexContainer Mobile</h2>
+          <p>Change flex direction and layout on mobile:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "FlexContainer/V1",
+  "attrs": {
+    "className": "elFlexWrap elFlexWrapMobile",
+    "style": {
+      "flex-direction": "row"
+    }
+  },
+  "selectors": {
+    "@media (max-width: 770px)": {
+      "attrs": {
+        "style": {
+          "flex-direction": "column",
+          "gap": 0.5
+        }
+      },
+      "params": {
+        "gap--unit": "em"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p>ClickFunnels Page Tree Documentation</p>
+    <p class="footer-meta">Reference for building CF2 pages programmatically via JSON</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" defer></script>
+
+</body>
+</html>

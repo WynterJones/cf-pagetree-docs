@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- include:_head.html -->
+  <title>Button Styles - CF2 Page Tree Docs</title>
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <!-- include:_header.html -->
+
+  <div class="layout">
+    <!-- include:_sidebar.html -->
+
+    <main class="content">
+      <article>
+        <h1>Button Styles</h1>
+        <p class="lead">Three button styles with full state management for hover and pressed states.</p>
+
+        <section id="styles">
+          <h2>Available Styles</h2>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>Attribute</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Style 1 (Primary)</td>
+                <td><code>data-style-guide-button="style1"</code></td>
+              </tr>
+              <tr>
+                <td>Style 2 (Secondary)</td>
+                <td><code>data-style-guide-button="style2"</code></td>
+              </tr>
+              <tr>
+                <td>Style 3 (Tertiary)</td>
+                <td><code>data-style-guide-button="style3"</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="button-states">
+          <h2>Button States</h2>
+          <p>Each style includes configuration for multiple states:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>State</th>
+                <th>Configurable Properties</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Regular</td>
+                <td>Background, text color, subtext color, border, corners, shadow</td>
+              </tr>
+              <tr>
+                <td>Hover</td>
+                <td>Background, text color, subtext color</td>
+              </tr>
+              <tr>
+                <td>Pressed</td>
+                <td>Background, text color, subtext color</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="usage">
+          <h2>Usage</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Button/V1",
+  "selectors": {
+    ".elButton": {
+      "attrs": {
+        "data-style-guide-button": "style1",
+        "data-skip-corners-settings": "false",
+        "data-skip-shadow-settings": "false",
+        "style": { "border-radius": 8 }
+      },
+      "params": {
+        "--style-background-color": "rgb(59, 130, 246)",
+        "--style-border-width": 0,
+        "--style-border-color": "transparent",
+        "--style-border-style": "solid",
+        "--style-border-width--unit": "px",
+        "border-radius--unit": "px"
+      }
+    },
+    ".elButton .elButtonText": {
+      "attrs": {
+        "style": {
+          "color": "rgb(255, 255, 255)",
+          "font-size": 18,
+          "font-weight": "700"
+        }
+      },
+      "params": {
+        "font-size--unit": "px",
+        "line-height--unit": "%"
+      }
+    },
+    ".elButton .elButtonSub": {
+      "attrs": {
+        "style": {
+          "color": "rgba(255, 255, 255, 0.8)",
+          "font-size": 12
+        }
+      },
+      "params": {
+        "font-size--unit": "px"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="hover-states">
+          <h2>Defining Hover States</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "selectors": {
+    ".elButton:hover,\\n.elButton.elButtonHovered": {
+      "params": {
+        "--style-background-color": "#2563eb"
+      }
+    },
+    ".elButton:hover .elButtonText,\\n.elButton.elButtonHovered .elButtonText": {
+      "attrs": {
+        "style": { "color": "#ffffff" }
+      }
+    },
+    ".elButton:hover .elButtonSub,\\n.elButton.elButtonHovered .elButtonSub": {
+      "attrs": {
+        "style": { "color": "#ffffff" }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="info-box tip">
+            <span class="icon">i</span>
+            <div>
+              <strong>Tip:</strong> Always define hover states with the same colors as default if you don't want CF2 to auto-generate different colors.
+            </div>
+          </div>
+        </section>
+
+        <section id="button-text">
+          <h2>Button Text Structure</h2>
+          <p>Buttons have two text slots:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th>Selector</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>button-main</code></td>
+                <td><code>.elButtonText</code></td>
+                <td>Primary button text</td>
+              </tr>
+              <tr>
+                <td><code>button-sub</code></td>
+                <td><code>.elButtonSub</code></td>
+                <td>Secondary/sub text</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "children": [
+    {
+      "type": "text",
+      "innerText": "Get Started Now",
+      "slotName": "button-main",
+      "fractionalIndex": "a0"
+    },
+    {
+      "type": "text",
+      "innerText": "30-day money back guarantee",
+      "slotName": "button-sub",
+      "fractionalIndex": "Zz"
+    }
+  ]
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="overriding">
+          <h2>Overriding Styleguide</h2>
+          <p>To use custom button styling instead of styleguide defaults:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "selectors": {
+    ".elButton": {
+      "attrs": {
+        "data-style-guide-button": "style1"
+      },
+      "params": {
+        "style-guide-override-button": true,
+        "--style-background-color": "#dc2626"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- include:_footer.html -->
+</body>
+</html>

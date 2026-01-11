@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/assets/favicon-B74tNeb-.png">
+<link rel="apple-touch-icon" href="/assets/favicon-B74tNeb-.png">
+
+<!-- Open Graph / Social Share -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClickFunnels Page Tree Documentation">
+<meta property="og:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta property="og:image" content="/images/bg.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClickFunnels Page Tree Documentation">
+<meta name="twitter:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta name="twitter:image" content="/images/bg.png">
+
+<!-- Stylesheets -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+  <title>Button - CF2 Page Tree Docs</title>
+  <script type="module" crossorigin src="/assets/main-CII3pXvQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CkoleevD.css">
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="6" fill="#3b82f6"/>
+        <path d="M8 10h16v2H8v-2zm0 5h12v2H8v-2zm0 5h8v2H8v-2z" fill="white"/>
+      </svg>
+      <span>ClickFunnels Page Tree</span>
+    </a>
+    <nav class="header-nav">
+      <a href="/pages/getting-started.html">Getting Started</a>
+      <a href="/pages/elements/">Elements</a>
+      <a href="/pages/styleguide/">Styleguide</a>
+    </nav>
+    <button class="mobile-menu-btn" aria-label="Toggle menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+
+  <div class="layout">
+    <aside class="sidebar">
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-title">FunnelWind</div>
+      <a href="/" class="nav-link">Overview</a>
+      <a href="/pages/pagetree-parser.html" class="nav-link">cf-pagetree-parser</a>
+      <a href="https://www.npmjs.com/package/cf-elements" target="_blank" class="nav-link">cf-elements ↗</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Page Tree Docs</div>
+      <a href="/pages/getting-started.html" class="nav-link">Getting Started</a>
+      <a href="/pages/page-structure.html" class="nav-link">Page Structure</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Containers</div>
+      <a href="/pages/containers/index.html" class="nav-link">Overview</a>
+      <a href="/pages/containers/section.html" class="nav-link">SectionContainer</a>
+      <a href="/pages/containers/row.html" class="nav-link">RowContainer</a>
+      <a href="/pages/containers/column.html" class="nav-link">ColContainer</a>
+      <a href="/pages/containers/flex.html" class="nav-link">FlexContainer</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Elements</div>
+      <a href="/pages/elements/index.html" class="nav-link">Overview</a>
+      <a href="/pages/elements/text.html" class="nav-link">Text Elements</a>
+      <a href="/pages/elements/button.html" class="nav-link">Button</a>
+      <a href="/pages/elements/image.html" class="nav-link">Image</a>
+      <a href="/pages/elements/video.html" class="nav-link">Video</a>
+      <a href="/pages/elements/input.html" class="nav-link">Form Inputs</a>
+      <a href="/pages/elements/list.html" class="nav-link">BulletList</a>
+      <a href="/pages/elements/divider.html" class="nav-link">Divider</a>
+      <a href="/pages/elements/icon.html" class="nav-link">Icon</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Styleguide</div>
+      <a href="/pages/styleguide/index.html" class="nav-link">Overview</a>
+      <a href="/pages/styleguide/colors.html" class="nav-link">Color System</a>
+      <a href="/pages/styleguide/typography.html" class="nav-link">Typography</a>
+      <a href="/pages/styleguide/buttons.html" class="nav-link">Button Styles</a>
+      <a href="/pages/styleguide/shadows-borders.html" class="nav-link">Shadows & Borders</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Advanced</div>
+      <a href="/pages/advanced/animations.html" class="nav-link">Animations</a>
+      <a href="/pages/advanced/mobile.html" class="nav-link">Mobile Settings</a>
+      <a href="/pages/advanced/popups.html" class="nav-link">Popups</a>
+    </div>
+  </nav>
+</aside>
+
+
+    <main class="content">
+      <article>
+        <h1>Button/V1</h1>
+        <p class="lead">Buttons with 8+ action types, icons, and comprehensive styling options.</p>
+
+        <section id="action-types">
+          <h2>Button Action Types</h2>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>href Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Submit Form</td>
+                <td><code>#submit-form</code></td>
+                <td>Submit the form on the page</td>
+              </tr>
+              <tr>
+                <td>Open Link</td>
+                <td><code>https://example.com</code></td>
+                <td>Navigate to URL (use target: "_blank" for new tab)</td>
+              </tr>
+              <tr>
+                <td>Next Step</td>
+                <td><code>?next_funnel_step=true</code></td>
+                <td>Go to next funnel step</td>
+              </tr>
+              <tr>
+                <td>One-Click Upsell</td>
+                <td><code>#submit-oto</code></td>
+                <td>OTO purchase button</td>
+              </tr>
+              <tr>
+                <td>Open Popup</td>
+                <td><code>#open-popup</code></td>
+                <td>Open the page popup</td>
+              </tr>
+              <tr>
+                <td>Close Popup</td>
+                <td><code>#close-popup</code></td>
+                <td>Close the popup</td>
+              </tr>
+              <tr>
+                <td>Scroll To</td>
+                <td><code>#scroll-{element-id}</code></td>
+                <td>Scroll to element by ID</td>
+              </tr>
+              <tr>
+                <td>Show/Hide</td>
+                <td><code>#show-hide</code></td>
+                <td>Toggle element visibility</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="basic-button">
+          <h2>Basic Button</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Button/V1",
+  "id": "6Z-BtnEx-0",
+  "version": 0,
+  "parentId": "6Z-Parent-0",
+  "fractionalIndex": "a0",
+  "attrs": {
+    "style": {
+      "text-align": "center",
+      "margin-top": 16
+    }
+  },
+  "params": {
+    "buttonState": "default",
+    "href": "#submit-form",
+    "target": "_self",
+    "margin-top--unit": "px"
+  },
+  "selectors": {
+    ".elButton": {
+      "attrs": {
+        "data-style-guide-button": "style1",
+        "style": { "border-radius": 8 }
+      },
+      "params": {
+        "--style-padding-horizontal": 32,
+        "--style-padding-horizontal--unit": "px",
+        "--style-padding-vertical": 16,
+        "--style-padding-vertical--unit": "px",
+        "--style-background-color": "rgb(59, 130, 246)",
+        "--style-border-color": "transparent",
+        "--style-border-width": 0,
+        "--style-border-width--unit": "px",
+        "border-radius--unit": "px",
+        "style-guide-override-button": true
+      }
+    },
+    ".elButton .elButtonText": {
+      "attrs": {
+        "style": {
+          "color": "rgb(255, 255, 255)",
+          "font-weight": "700",
+          "font-size": 20
+        }
+      },
+      "params": {
+        "font-size--unit": "px",
+        "line-height--unit": "%"
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "innerText": "Get Started",
+      "slotName": "button-main",
+      "fractionalIndex": "a0"
+    }
+  ]
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="with-icons">
+          <h2>Button with Icons</h2>
+          <p>Use <code>iconBefore</code> and <code>iconAfter</code> params for Font Awesome icons:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Button/V1",
+  "params": {
+    "href": "#submit-form",
+    "iconBefore": "fas fa-bolt",
+    "iconAfter": "fas fa-arrow-right"
+  },
+  "selectors": {
+    ".fa_prepended": {
+      "attrs": {
+        "style": {
+          "color": "rgb(251, 191, 36)",
+          "margin-left": 0,
+          "margin-right": 10
+        }
+      },
+      "params": {
+        "margin-left--unit": "px",
+        "margin-right--unit": "px"
+      }
+    },
+    ".fa_apended": {
+      "attrs": {
+        "style": {
+          "color": "rgb(255, 255, 255)",
+          "margin-left": 10,
+          "margin-right": 0
+        }
+      },
+      "params": {
+        "margin-left--unit": "px",
+        "margin-right--unit": "px"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="info-box note">
+            <span class="icon">i</span>
+            <div>
+              <strong>Note:</strong> <code>fa_apended</code> uses a single 'p' - this is CF's spelling.
+            </div>
+          </div>
+        </section>
+
+        <section id="outline-button">
+          <h2>Outline Button</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Button/V1",
+  "selectors": {
+    ".elButton": {
+      "attrs": {
+        "style": { "border-radius": 9999 }
+      },
+      "params": {
+        "--style-background-color": "transparent",
+        "--style-border-color": "rgb(59, 130, 246)",
+        "--style-border-width": 2,
+        "--style-border-width--unit": "px"
+      }
+    },
+    ".elButton .elButtonText": {
+      "attrs": {
+        "style": {
+          "color": "rgb(59, 130, 246)",
+          "font-weight": "600"
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="show-hide">
+          <h2>Show/Hide Button</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Button/V1",
+  "attrs": {
+    "data-elbuttontype": "showHide"
+  },
+  "params": {
+    "href": "#show-hide",
+    "target": "_self",
+    "showIds": "details-section,cta-section",
+    "hideIds": "intro-section"
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="scroll-to">
+          <h2>Scroll To Button</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Button/V1",
+  "params": {
+    "href": "#scroll-pricing-section",
+    "target": "_self"
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="hover-states">
+          <h2>Hover States</h2>
+          <p>Define hover and active states using selectors:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "selectors": {
+    ".elButton": {
+      "params": {
+        "--style-background-color": "#3b82f6"
+      }
+    },
+    ".elButton:hover,\\n.elButton.elButtonHovered": {
+      "params": {
+        "--style-background-color": "#2563eb"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="info-box tip">
+            <span class="icon">i</span>
+            <div>
+              <strong>Tip:</strong> Always set hover/active states with the same colors as default to prevent CF2 from auto-generating different colors.
+            </div>
+          </div>
+        </section>
+
+        <section id="sub-text">
+          <h2>Button with Sub-Text</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Button/V1",
+  "selectors": {
+    ".elButton .elButtonSub": {
+      "attrs": {
+        "style": {
+          "font-size": 12,
+          "color": "rgba(255, 255, 255, 0.8)"
+        }
+      },
+      "params": {
+        "font-size--unit": "px"
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "innerText": "Get Started Now",
+      "slotName": "button-main",
+      "fractionalIndex": "a0"
+    },
+    {
+      "type": "text",
+      "innerText": "30-day money back guarantee",
+      "slotName": "button-sub",
+      "fractionalIndex": "Zz"
+    }
+  ]
+}</code></pre>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p>ClickFunnels Page Tree Documentation</p>
+    <p class="footer-meta">Reference for building CF2 pages programmatically via JSON</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" defer></script>
+
+</body>
+</html>

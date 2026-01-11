@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/assets/favicon-B74tNeb-.png">
+<link rel="apple-touch-icon" href="/assets/favicon-B74tNeb-.png">
+
+<!-- Open Graph / Social Share -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClickFunnels Page Tree Documentation">
+<meta property="og:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta property="og:image" content="/images/bg.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClickFunnels Page Tree Documentation">
+<meta name="twitter:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta name="twitter:image" content="/images/bg.png">
+
+<!-- Stylesheets -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+  <title>cf-pagetree-parser - Convert FunnelWind to ClickFunnels JSON</title>
+  <script type="module" crossorigin src="/assets/main-CII3pXvQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CkoleevD.css">
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="6" fill="#3b82f6"/>
+        <path d="M8 10h16v2H8v-2zm0 5h12v2H8v-2zm0 5h8v2H8v-2z" fill="white"/>
+      </svg>
+      <span>ClickFunnels Page Tree</span>
+    </a>
+    <nav class="header-nav">
+      <a href="/pages/getting-started.html">Getting Started</a>
+      <a href="/pages/elements/">Elements</a>
+      <a href="/pages/styleguide/">Styleguide</a>
+    </nav>
+    <button class="mobile-menu-btn" aria-label="Toggle menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+
+  <div class="layout">
+    <aside class="sidebar">
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-title">FunnelWind</div>
+      <a href="/" class="nav-link">Overview</a>
+      <a href="/pages/pagetree-parser.html" class="nav-link">cf-pagetree-parser</a>
+      <a href="https://www.npmjs.com/package/cf-elements" target="_blank" class="nav-link">cf-elements ↗</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Page Tree Docs</div>
+      <a href="/pages/getting-started.html" class="nav-link">Getting Started</a>
+      <a href="/pages/page-structure.html" class="nav-link">Page Structure</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Containers</div>
+      <a href="/pages/containers/index.html" class="nav-link">Overview</a>
+      <a href="/pages/containers/section.html" class="nav-link">SectionContainer</a>
+      <a href="/pages/containers/row.html" class="nav-link">RowContainer</a>
+      <a href="/pages/containers/column.html" class="nav-link">ColContainer</a>
+      <a href="/pages/containers/flex.html" class="nav-link">FlexContainer</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Elements</div>
+      <a href="/pages/elements/index.html" class="nav-link">Overview</a>
+      <a href="/pages/elements/text.html" class="nav-link">Text Elements</a>
+      <a href="/pages/elements/button.html" class="nav-link">Button</a>
+      <a href="/pages/elements/image.html" class="nav-link">Image</a>
+      <a href="/pages/elements/video.html" class="nav-link">Video</a>
+      <a href="/pages/elements/input.html" class="nav-link">Form Inputs</a>
+      <a href="/pages/elements/list.html" class="nav-link">BulletList</a>
+      <a href="/pages/elements/divider.html" class="nav-link">Divider</a>
+      <a href="/pages/elements/icon.html" class="nav-link">Icon</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Styleguide</div>
+      <a href="/pages/styleguide/index.html" class="nav-link">Overview</a>
+      <a href="/pages/styleguide/colors.html" class="nav-link">Color System</a>
+      <a href="/pages/styleguide/typography.html" class="nav-link">Typography</a>
+      <a href="/pages/styleguide/buttons.html" class="nav-link">Button Styles</a>
+      <a href="/pages/styleguide/shadows-borders.html" class="nav-link">Shadows & Borders</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Advanced</div>
+      <a href="/pages/advanced/animations.html" class="nav-link">Animations</a>
+      <a href="/pages/advanced/mobile.html" class="nav-link">Mobile Settings</a>
+      <a href="/pages/advanced/popups.html" class="nav-link">Popups</a>
+    </div>
+  </nav>
+</aside>
+
+
+    <main class="content">
+      <article>
+        <h1>cf-pagetree-parser</h1>
+        <p class="lead">Convert FunnelWind HTML into ClickFunnels PageTree JSON, ready to import via BarnumPT.</p>
+
+        <div class="info-box tip">
+          <span class="icon">i</span>
+          <div>
+            <p><strong>npm package:</strong> <a href="https://www.npmjs.com/package/cf-pagetree-parser" target="_blank">cf-pagetree-parser</a></p>
+          </div>
+        </div>
+
+        <section>
+          <h2>What is cf-pagetree-parser?</h2>
+          <p>The <code>cf-pagetree-parser</code> library converts rendered FunnelWind HTML (with <code>data-type</code> attributes) into the ClickFunnels PageTree JSON format. This is the final step before importing your page into ClickFunnels.</p>
+
+          <div class="pipeline">
+            <div class="pipeline-step blue">
+              <span class="pipeline-step-num">1</span>
+              <span class="pipeline-step-title">FunnelWind</span>
+              <span class="pipeline-step-sub">Write cf-* markup</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-step green">
+              <span class="pipeline-step-num">2</span>
+              <span class="pipeline-step-title">cf-elements</span>
+              <span class="pipeline-step-sub">Render to HTML</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-step purple">
+              <span class="pipeline-step-num">3</span>
+              <span class="pipeline-step-title">cf-pagetree-parser</span>
+              <span class="pipeline-step-sub">Convert to JSON</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-step amber">
+              <span class="pipeline-step-num">4</span>
+              <span class="pipeline-step-title">BarnumPT</span>
+              <span class="pipeline-step-sub">Import to CF</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Installation</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>npm</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-bash">npm install cf-pagetree-parser</code></pre>
+          </div>
+
+          <p>Or use via CDN:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>HTML</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/cf-pagetree-parser@latest/dist/cf-pagetree-parser.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h2>How It Works</h2>
+          <p>The parser traverses the DOM looking for elements with <code>data-type</code> attributes (added by cf-elements during rendering). It then:</p>
+          <ol>
+            <li>Identifies the element type from <code>data-type</code> (e.g., <code>Headline/V1</code>, <code>Button/V1</code>)</li>
+            <li>Extracts styles from inline styles and data attributes</li>
+            <li>Builds the parent-child hierarchy matching ClickFunnels structure</li>
+            <li>Generates unique IDs in the <code>6Z-xxxxx-0</code> format</li>
+            <li>Outputs valid PageTree JSON ready for import</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Basic Usage</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JavaScript</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-javascript">import { parsePageTree } from 'cf-pagetree-parser';
+
+// Parse to PageTree JSON - automatically finds ContentNode
+const pageTree = parsePageTree();
+
+console.log(JSON.stringify(pageTree, null, 2));</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h2>Full Workflow Example</h2>
+          <p>Here's a complete example showing the entire pipeline from FunnelWind markup to PageTree JSON:</p>
+
+          <h3>Step 1: Write FunnelWind Markup</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>HTML</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-html">&lt;cf-page bg="#0f172a"&gt;
+  &lt;cf-section pt="80px" pb="80px"&gt;
+    &lt;cf-row width="wide"&gt;
+      &lt;cf-col span="12" align="center"&gt;
+        &lt;cf-headline size="48px" color="#ffffff" weight="bold"&gt;
+          Welcome to My Funnel
+        &lt;/cf-headline&gt;
+        &lt;cf-subheadline size="20px" color="#94a3b8" mt="16px"&gt;
+          Start your journey today
+        &lt;/cf-subheadline&gt;
+        &lt;cf-button href="#signup" bg="#3b82f6" color="#ffffff" mt="32px"&gt;
+          Get Started
+        &lt;/cf-button&gt;
+      &lt;/cf-col&gt;
+    &lt;/cf-row&gt;
+  &lt;/cf-section&gt;
+&lt;/cf-page&gt;</code></pre>
+          </div>
+
+          <h3>Step 2: Include cf-elements to Render</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>HTML</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/cf-elements/cf-elements.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <p>This renders your FunnelWind markup into visible HTML with <code>data-type</code> markers.</p>
+
+          <h3>Step 3: Parse to PageTree JSON</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JavaScript</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-javascript">import { parsePageTree } from 'cf-pagetree-parser';
+
+// After cf-elements has rendered the page
+const pageTree = parsePageTree(document.body);
+
+// Send to BarnumPT or save for later
+window.postMessage({ type: 'PAGETREE_READY', data: pageTree }, '*');</code></pre>
+          </div>
+
+          <h3>Step 4: Import via BarnumPT</h3>
+          <p>The BarnumPT Chrome extension listens for the PageTree JSON and imports it directly into your ClickFunnels page editor.</p>
+        </section>
+
+        <section>
+          <h2>Output Format</h2>
+          <p>The parser outputs JSON matching the ClickFunnels PageTree schema:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "version": 157,
+  "content": {
+    "type": "ContentNode",
+    "id": "6Z-abc12-0",
+    "version": 0,
+    "attrs": { "style": { "display": "block" } },
+    "params": { "--style-background-color": "#0f172a" },
+    "children": [
+      {
+        "type": "SectionContainer/V1",
+        "id": "6Z-def34-0",
+        "parentId": "6Z-abc12-0",
+        "fractionalIndex": "a0",
+        "children": [...]
+      }
+    ]
+  },
+  "settings": { "id": "", "type": "settings", "version": 0 },
+  "popup": { "id": "", "type": "ModalContainer/V1", "version": 0 }
+}</code></pre>
+          </div>
+        </section>
+
+        <section>
+          <h2>Related Packages</h2>
+          <div class="card-grid">
+            <a href="https://www.npmjs.com/package/cf-elements" target="_blank" class="card">
+              <h3>cf-elements</h3>
+              <p>Web Components that render FunnelWind markup to viewable HTML with data-type markers.</p>
+            </a>
+            <a href="https://barnumpt.com" target="_blank" class="card">
+              <h3>BarnumPT</h3>
+              <p>Chrome extension that imports PageTree JSON directly into the ClickFunnels page editor.</p>
+            </a>
+          </div>
+        </section>
+
+        <section>
+          <h2>Element Type Mapping</h2>
+          <p>The parser converts FunnelWind components to these ClickFunnels types:</p>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>FunnelWind Component</th>
+                <th>ClickFunnels Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>cf-page</code></td><td>ContentNode</td></tr>
+              <tr><td><code>cf-section</code></td><td>SectionContainer/V1</td></tr>
+              <tr><td><code>cf-row</code></td><td>RowContainer/V1</td></tr>
+              <tr><td><code>cf-col</code></td><td>ColContainer/V1</td></tr>
+              <tr><td><code>cf-flex</code></td><td>FlexContainer/V1</td></tr>
+              <tr><td><code>cf-headline</code></td><td>Headline/V1</td></tr>
+              <tr><td><code>cf-subheadline</code></td><td>SubHeadline/V1</td></tr>
+              <tr><td><code>cf-paragraph</code></td><td>Paragraph/V1</td></tr>
+              <tr><td><code>cf-button</code></td><td>Button/V1</td></tr>
+              <tr><td><code>cf-image</code></td><td>Image/V1</td></tr>
+              <tr><td><code>cf-video</code></td><td>Video/V1</td></tr>
+              <tr><td><code>cf-input</code></td><td>Input/V1</td></tr>
+              <tr><td><code>cf-textarea</code></td><td>Textarea/V1</td></tr>
+              <tr><td><code>cf-divider</code></td><td>Divider/V1</td></tr>
+              <tr><td><code>cf-icon</code></td><td>Icon/V1</td></tr>
+              <tr><td><code>cf-list</code></td><td>BulletList/V1</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Tips & Best Practices</h2>
+          <div class="info-box tip">
+            <span class="icon">i</span>
+            <div>
+              <p><strong>Wait for rendering:</strong> Make sure cf-elements has fully rendered before parsing. Use <code>DOMContentLoaded</code> or a small delay.</p>
+            </div>
+          </div>
+
+          <div class="info-box tip">
+            <span class="icon">i</span>
+            <div>
+              <p><strong>Validate structure:</strong> Follow the FunnelWind hierarchy (page → section → row → col → elements) to ensure valid PageTree output.</p>
+            </div>
+          </div>
+
+          <div class="info-box warning">
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10s10-4.477 10-10S17.523 2 12 2m1 15h-2v-2h2zm0-4h-2l-.5-6h3z"/></svg></span>
+            <div>
+              <p><strong>Unsupported elements:</strong> Some ClickFunnels elements (countdown, surveys, calendars) don't have FunnelWind equivalents and won't be generated.</p>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p>ClickFunnels Page Tree Documentation</p>
+    <p class="footer-meta">Reference for building CF2 pages programmatically via JSON</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" defer></script>
+
+</body>
+</html>

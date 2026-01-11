@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- include:_head.html -->
+  <title>Styleguide Overview - CF2 Page Tree Docs</title>
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <!-- include:_header.html -->
+
+  <div class="layout">
+    <!-- include:_sidebar.html -->
+
+    <main class="content">
+      <article>
+        <h1>Styleguide Overview</h1>
+        <p class="lead">The CF2 Styleguide system provides consistent design tokens for colors, typography, shadows, borders, corners, and buttons.</p>
+
+        <section id="components">
+          <h2>Styleguide Components</h2>
+          <div class="card-grid">
+            <a href="/pages/styleguide/colors.html" class="card">
+              <h3>Color System</h3>
+              <p>8 base colors with 5 paint-color themes for backgrounds and content.</p>
+            </a>
+            <a href="/pages/styleguide/typography.html" class="card">
+              <h3>Typography</h3>
+              <p>Modular type scale with configurable fonts and weights.</p>
+            </a>
+            <a href="/pages/styleguide/buttons.html" class="card">
+              <h3>Button Styles</h3>
+              <p>3 button styles with hover/active states.</p>
+            </a>
+            <a href="/pages/styleguide/shadows-borders.html" class="card">
+              <h3>Shadows & Borders</h3>
+              <p>3 shadow styles, 3 border styles, and 3 corner radius styles.</p>
+            </a>
+          </div>
+        </section>
+
+        <section id="how-it-works">
+          <h2>How It Works</h2>
+          <p>The styleguide uses <code>data-style-guide-*</code> attributes to apply consistent styling:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>HTML</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-html">&lt;!-- Apply paint-color theme to section --&gt;
+&lt;section data-paint-colors="lightest"&gt;
+
+  &lt;!-- Typography --&gt;
+  &lt;h1 data-style-guide-headline="xl"&gt;Extra Large Headline&lt;/h1&gt;
+  &lt;h2 data-style-guide-subheadline="m"&gt;Medium Subheadline&lt;/h2&gt;
+  &lt;p data-style-guide-content="m"&gt;Body text&lt;/p&gt;
+
+  &lt;!-- Button --&gt;
+  &lt;a data-style-guide-button="style1"&gt;Click Here&lt;/a&gt;
+
+  &lt;!-- Decorative --&gt;
+  &lt;div data-style-guide-shadow="style1"&gt;...&lt;/div&gt;
+  &lt;div data-style-guide-border="style2"&gt;...&lt;/div&gt;
+  &lt;div data-style-guide-corner="style3"&gt;...&lt;/div&gt;
+
+&lt;/section&gt;</code></pre>
+          </div>
+        </section>
+
+        <section id="reference">
+          <h2>Attribute Reference</h2>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Values</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>data-paint-colors</code></td>
+                <td><code>lightest</code>, <code>light</code>, <code>colored</code>, <code>dark</code>, <code>darkest</code></td>
+                <td>Section background theme</td>
+              </tr>
+              <tr>
+                <td><code>data-style-guide-headline</code></td>
+                <td><code>xl</code>, <code>l</code>, <code>m</code>, <code>s</code></td>
+                <td>Headline text size</td>
+              </tr>
+              <tr>
+                <td><code>data-style-guide-subheadline</code></td>
+                <td><code>xl</code>, <code>l</code>, <code>m</code>, <code>s</code></td>
+                <td>Subheadline text size</td>
+              </tr>
+              <tr>
+                <td><code>data-style-guide-content</code></td>
+                <td><code>xl</code>, <code>l</code>, <code>m</code>, <code>s</code></td>
+                <td>Body content text size</td>
+              </tr>
+              <tr>
+                <td><code>data-style-guide-button</code></td>
+                <td><code>style1</code>, <code>style2</code>, <code>style3</code></td>
+                <td>Button styling</td>
+              </tr>
+              <tr>
+                <td><code>data-style-guide-shadow</code></td>
+                <td><code>style1</code>, <code>style2</code>, <code>style3</code></td>
+                <td>Shadow styling</td>
+              </tr>
+              <tr>
+                <td><code>data-style-guide-border</code></td>
+                <td><code>style1</code>, <code>style2</code>, <code>style3</code></td>
+                <td>Border styling</td>
+              </tr>
+              <tr>
+                <td><code>data-style-guide-corner</code></td>
+                <td><code>style1</code>, <code>style2</code>, <code>style3</code></td>
+                <td>Corner radius</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="overriding">
+          <h2>Overriding Styleguide Values</h2>
+          <p>To use custom values instead of styleguide defaults, add an override param:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "selectors": {
+    ".elHeadline": {
+      "attrs": {
+        "data-style-guide-headline": "m",
+        "style": {
+          "font-size": 48,
+          "color": "#ff0000"
+        }
+      },
+      "params": {
+        "style-guide-override-headline": true,
+        "font-size--unit": "px"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="info-box note">
+            <span class="icon">i</span>
+            <div>
+              <strong>Override params:</strong>
+              <ul>
+                <li><code>style-guide-override-headline</code></li>
+                <li><code>style-guide-override-subheadline</code></li>
+                <li><code>style-guide-override-content</code></li>
+                <li><code>style-guide-override-button</code></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- include:_footer.html -->
+</body>
+</html>

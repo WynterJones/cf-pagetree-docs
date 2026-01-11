@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- include:_head.html -->
+  <title>Page Structure - CF2 Page Tree Docs</title>
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <!-- include:_header.html -->
+
+  <div class="layout">
+    <!-- include:_sidebar.html -->
+
+    <main class="content">
+      <article>
+        <h1>Page Structure</h1>
+        <p class="lead">Understanding the root JSON structure of a ClickFunnels page.</p>
+
+        <section id="root-structure">
+          <h2>Root Structure</h2>
+          <p>Every CF2 page has four top-level properties:</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "version": 157,
+  "content": {
+    "type": "ContentNode",
+    "id": "",
+    "version": 0,
+    "attrs": {
+      "data-skip-background-settings": "false",
+      "style": {
+        "display": "block",
+        "background-position": "center !important"
+      },
+      "className": "bgCoverCenter"
+    },
+    "params": {
+      "--style-background-color": "#ffffff",
+      "--style-background-image-url": "",
+      "--style-foreground-color": ""
+    },
+    "children": []
+  },
+  "settings": {
+    "id": "6Z-xxxxx-0",
+    "type": "settings",
+    "version": 0,
+    "children": []
+  },
+  "popup": {
+    "id": "",
+    "version": 0,
+    "type": "ModalContainer/V1",
+    "selectors": {}
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="content-node">
+          <h2>ContentNode</h2>
+          <p>The ContentNode is the root container for all page content. Unlike other elements, it uses <code>"ContentNode"</code> without a version suffix.</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>--style-background-color</code></td>
+                <td>Page background color</td>
+              </tr>
+              <tr>
+                <td><code>--style-background-image-url</code></td>
+                <td>Background image URL</td>
+              </tr>
+              <tr>
+                <td><code>--style-foreground-color</code></td>
+                <td>Default text color for the page</td>
+              </tr>
+              <tr>
+                <td><code>children</code></td>
+                <td>Array of SectionContainer/V1 elements</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="info-box note">
+            <span class="icon">i</span>
+            <div>
+              <strong>Note:</strong> ContentNode can only contain SectionContainer/V1 children directly.
+            </div>
+          </div>
+        </section>
+
+        <section id="settings">
+          <h2>Settings Object</h2>
+          <p>The settings object contains page-level configuration including custom CSS and tracking codes.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "settings": {
+    "id": "6Z-wZ7EF-0",
+    "type": "settings",
+    "version": 0,
+    "children": [
+      {
+        "id": "page_style",
+        "type": "css",
+        "parentId": "6Z-YENoVk-2",
+        "fractionalIndex": "a0",
+        "attrs": {
+          "style": {
+            "font-weight": "600",
+            "font-family": "\"Noto Sans JP\", sans-serif",
+            "color": "#333333"
+          }
+        },
+        "selectors": {
+          ".elTypographyLink": {
+            "attrs": { "style": { "color": "#0066cc" } }
+          }
+        }
+      },
+      {
+        "id": "header-code",
+        "type": "raw",
+        "fractionalIndex": "a1",
+        "innerText": "&lt;script&gt;// Header tracking code&lt;/script&gt;"
+      },
+      {
+        "id": "footer-code",
+        "type": "raw",
+        "fractionalIndex": "a2",
+        "innerText": "&lt;script&gt;// Footer tracking code&lt;/script&gt;"
+      },
+      {
+        "id": "css",
+        "type": "raw",
+        "fractionalIndex": "a3",
+        "innerText": "/* Custom CSS */"
+      }
+    ]
+  }
+}</code></pre>
+          </div>
+
+          <h3>Settings Children Types</h3>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>page_style</code></td>
+                <td><code>css</code></td>
+                <td>Default page typography and link styles</td>
+              </tr>
+              <tr>
+                <td><code>header-code</code></td>
+                <td><code>raw</code></td>
+                <td>Scripts/HTML injected in &lt;head&gt;</td>
+              </tr>
+              <tr>
+                <td><code>footer-code</code></td>
+                <td><code>raw</code></td>
+                <td>Scripts/HTML injected before &lt;/body&gt;</td>
+              </tr>
+              <tr>
+                <td><code>css</code></td>
+                <td><code>raw</code></td>
+                <td>Custom CSS rules</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="popup">
+          <h2>Popup Container</h2>
+          <p>The popup object defines a ModalContainer for popup/modal content that can be triggered by button actions.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "popup": {
+    "id": "",
+    "version": 0,
+    "type": "ModalContainer/V1",
+    "selectors": {
+      ".containerModal": {
+        "attrs": {
+          "data-skip-corners-settings": "false",
+          "data-style-guide-corner": "style1",
+          "style": { "margin-bottom": 0 }
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="info-box tip">
+            <span class="icon">i</span>
+            <div>
+              <strong>Tip:</strong> When the popup has content, it will include a <code>children</code> array containing the modal's internal structure.
+            </div>
+          </div>
+        </section>
+
+        <section id="feature-support">
+          <h2>Element Feature Support Matrix</h2>
+          <p>Not all elements support all styling features. Here's what each element type supports:</p>
+
+          <div class="feature-matrix">
+            <table class="reference-table">
+              <thead>
+                <tr>
+                  <th>Element</th>
+                  <th>Background</th>
+                  <th>Border</th>
+                  <th>Shadow</th>
+                  <th>Corners</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ContentNode</td>
+                  <td class="yes">Yes</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                </tr>
+                <tr>
+                  <td>SectionContainer</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                  <td>RowContainer</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                  <td>ColContainer</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                  <td>FlexContainer</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                  <td>Text Elements</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                </tr>
+                <tr>
+                  <td>Button</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="no">No</td>
+                  <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                  <td>Image</td>
+                  <td class="no">No</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                  <td>Input</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                </tr>
+                <tr>
+                  <td>BulletList</td>
+                  <td class="yes">Yes</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                </tr>
+                <tr>
+                  <td>Divider</td>
+                  <td class="no">No</td>
+                  <td class="yes">Yes</td>
+                  <td class="yes">Yes</td>
+                  <td class="no">No</td>
+                </tr>
+                <tr>
+                  <td>Icon</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- include:_footer.html -->
+</body>
+</html>

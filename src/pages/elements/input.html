@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- include:_head.html -->
+  <title>Form Inputs - CF2 Page Tree Docs</title>
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <!-- include:_header.html -->
+
+  <div class="layout">
+    <!-- include:_sidebar.html -->
+
+    <main class="content">
+      <article>
+        <h1>Form Inputs</h1>
+        <p class="lead">Input, Textarea, Select, and Checkbox form fields with validation support.</p>
+
+        <section id="constraints">
+          <h2>Important Constraints</h2>
+
+          <div class="info-box warning">
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10s10-4.477 10-10S17.523 2 12 2m1 15h-2v-2h2zm0-4h-2l-.5-6h3z"/></svg></span>
+            <div>
+              <strong>No placeholder text:</strong> Input, TextArea, and SelectBox do NOT support placeholder text. Use a Paragraph/V1 element above as a label instead.
+            </div>
+          </div>
+
+          <div class="info-box warning">
+            <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10s10-4.477 10-10S17.523 2 12 2m1 15h-2v-2h2zm0-4h-2l-.5-6h3z"/></svg></span>
+            <div>
+              <strong>No label elements:</strong> CF2 doesn't use HTML <code>&lt;label&gt;</code> tags. Use Paragraph/V1 for form field labels.
+            </div>
+          </div>
+        </section>
+
+        <section id="input">
+          <h2>Input/V1</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Input/V1",
+  "id": "6Z-InpEx-0",
+  "version": 0,
+  "parentId": "6Z-Parent-0",
+  "fractionalIndex": "a0",
+  "attrs": {
+    "type": "email"
+  },
+  "params": {
+    "label": "Email",
+    "type": "email",
+    "--style-background-color": "#ffffff"
+  },
+  "selectors": {
+    ".elInput": {
+      "attrs": {
+        "name": "email",
+        "type": "email",
+        "className": "required1"
+      }
+    },
+    ".inputHolder, .borderHolder": {
+      "attrs": {
+        "style": {
+          "padding-top": 12,
+          "padding-bottom": 12
+        }
+      },
+      "params": {
+        "--style-padding-horizontal": 12,
+        "--style-padding-horizontal--unit": "px",
+        "--style-border-width": 1,
+        "--style-border-width--unit": "px",
+        "--style-border-style": "solid",
+        "--style-border-color": "rgba(0, 0, 0, 0.2)"
+      }
+    },
+    "&.elFormItemWrapper, .inputHolder, .borderHolder": {
+      "attrs": {
+        "style": { "border-radius": 4 },
+        "data-skip-corners-settings": "false"
+      },
+      "params": {
+        "border-radius--unit": "px"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="input-types">
+          <h2>Input Types and Names</h2>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Input Type</th>
+                <th>Name</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>email</code></td>
+                <td><code>email</code></td>
+                <td>Email address field</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td><code>full_name</code></td>
+                <td>Full name field</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td><code>first_name</code></td>
+                <td>First name field</td>
+              </tr>
+              <tr>
+                <td><code>text</code></td>
+                <td><code>last_name</code></td>
+                <td>Last name field</td>
+              </tr>
+              <tr>
+                <td><code>tel</code></td>
+                <td><code>phone_number</code></td>
+                <td>Phone number field</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="validation">
+          <h2>Validation Classes</h2>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>required1</code></td>
+                <td>Field is required</td>
+              </tr>
+              <tr>
+                <td><code>required0</code></td>
+                <td>Field is optional</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="textarea">
+          <h2>Textarea/V1</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Textarea/V1",
+  "id": "6Z-TxtAr-0",
+  "version": 0,
+  "parentId": "6Z-Parent-0",
+  "fractionalIndex": "a0",
+  "params": {
+    "label": "Message",
+    "--style-background-color": "#ffffff"
+  },
+  "selectors": {
+    ".elTextarea": {
+      "attrs": {
+        "name": "message",
+        "className": "required1"
+      }
+    },
+    ".inputHolder, .borderHolder": {
+      "attrs": {
+        "style": { "padding-top": 12, "padding-bottom": 12 }
+      },
+      "params": {
+        "--style-padding-horizontal": 12,
+        "--style-border-width": 1,
+        "--style-border-style": "solid",
+        "--style-border-color": "rgba(0, 0, 0, 0.2)"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="select">
+          <h2>Select/V1</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Select/V1",
+  "id": "6Z-SelEx-0",
+  "version": 0,
+  "parentId": "6Z-Parent-0",
+  "fractionalIndex": "a0",
+  "params": {
+    "label": "Select Option",
+    "--style-background-color": "#ffffff"
+  },
+  "selectors": {
+    ".elSelect": {
+      "attrs": {
+        "name": "selection",
+        "className": "required1"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="checkbox">
+          <h2>Checkbox/V1</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "type": "Checkbox/V1",
+  "id": "6Z-ChkEx-0",
+  "version": 0,
+  "parentId": "6Z-Parent-0",
+  "fractionalIndex": "a0",
+  "selectors": {
+    ".elCheckbox": {
+      "attrs": {
+        "name": "agree_terms",
+        "className": "required1"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- include:_footer.html -->
+</body>
+</html>

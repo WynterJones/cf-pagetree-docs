@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/assets/favicon-B74tNeb-.png">
+<link rel="apple-touch-icon" href="/assets/favicon-B74tNeb-.png">
+
+<!-- Open Graph / Social Share -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClickFunnels Page Tree Documentation">
+<meta property="og:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta property="og:image" content="/images/bg.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClickFunnels Page Tree Documentation">
+<meta name="twitter:description" content="Unofficial documentation for building ClickFunnels pages programmatically using JSON PageTree structure.">
+<meta name="twitter:image" content="/images/bg.png">
+
+<!-- Stylesheets -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+  <title>Shadows & Borders - CF2 Page Tree Docs</title>
+  <script type="module" crossorigin src="/assets/main-CII3pXvQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CkoleevD.css">
+</head>
+<body>
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="bg-gradient"></div>
+    <div class="bg-image"></div>
+  </div>
+  <header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="6" fill="#3b82f6"/>
+        <path d="M8 10h16v2H8v-2zm0 5h12v2H8v-2zm0 5h8v2H8v-2z" fill="white"/>
+      </svg>
+      <span>ClickFunnels Page Tree</span>
+    </a>
+    <nav class="header-nav">
+      <a href="/pages/getting-started.html">Getting Started</a>
+      <a href="/pages/elements/">Elements</a>
+      <a href="/pages/styleguide/">Styleguide</a>
+    </nav>
+    <button class="mobile-menu-btn" aria-label="Toggle menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+
+  <div class="layout">
+    <aside class="sidebar">
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-title">FunnelWind</div>
+      <a href="/" class="nav-link">Overview</a>
+      <a href="/pages/pagetree-parser.html" class="nav-link">cf-pagetree-parser</a>
+      <a href="https://www.npmjs.com/package/cf-elements" target="_blank" class="nav-link">cf-elements ↗</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Page Tree Docs</div>
+      <a href="/pages/getting-started.html" class="nav-link">Getting Started</a>
+      <a href="/pages/page-structure.html" class="nav-link">Page Structure</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Containers</div>
+      <a href="/pages/containers/index.html" class="nav-link">Overview</a>
+      <a href="/pages/containers/section.html" class="nav-link">SectionContainer</a>
+      <a href="/pages/containers/row.html" class="nav-link">RowContainer</a>
+      <a href="/pages/containers/column.html" class="nav-link">ColContainer</a>
+      <a href="/pages/containers/flex.html" class="nav-link">FlexContainer</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Elements</div>
+      <a href="/pages/elements/index.html" class="nav-link">Overview</a>
+      <a href="/pages/elements/text.html" class="nav-link">Text Elements</a>
+      <a href="/pages/elements/button.html" class="nav-link">Button</a>
+      <a href="/pages/elements/image.html" class="nav-link">Image</a>
+      <a href="/pages/elements/video.html" class="nav-link">Video</a>
+      <a href="/pages/elements/input.html" class="nav-link">Form Inputs</a>
+      <a href="/pages/elements/list.html" class="nav-link">BulletList</a>
+      <a href="/pages/elements/divider.html" class="nav-link">Divider</a>
+      <a href="/pages/elements/icon.html" class="nav-link">Icon</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Styleguide</div>
+      <a href="/pages/styleguide/index.html" class="nav-link">Overview</a>
+      <a href="/pages/styleguide/colors.html" class="nav-link">Color System</a>
+      <a href="/pages/styleguide/typography.html" class="nav-link">Typography</a>
+      <a href="/pages/styleguide/buttons.html" class="nav-link">Button Styles</a>
+      <a href="/pages/styleguide/shadows-borders.html" class="nav-link">Shadows & Borders</a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Advanced</div>
+      <a href="/pages/advanced/animations.html" class="nav-link">Animations</a>
+      <a href="/pages/advanced/mobile.html" class="nav-link">Mobile Settings</a>
+      <a href="/pages/advanced/popups.html" class="nav-link">Popups</a>
+    </div>
+  </nav>
+</aside>
+
+
+    <main class="content">
+      <article>
+        <h1>Shadows & Borders</h1>
+        <p class="lead">Three styles each for shadows, borders, and corner radii.</p>
+
+        <section id="shadows">
+          <h2>Shadow Styles</h2>
+          <p>Apply shadows using <code>data-style-guide-shadow</code>:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>Attribute</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Style 1 (Light)</td>
+                <td><code>data-style-guide-shadow="style1"</code></td>
+              </tr>
+              <tr>
+                <td>Style 2 (Medium)</td>
+                <td><code>data-style-guide-shadow="style2"</code></td>
+              </tr>
+              <tr>
+                <td>Style 3 (Heavy)</td>
+                <td><code>data-style-guide-shadow="style3"</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Shadow JSON Structure</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "params": {
+    "--style-box-shadow-distance-x": 0,
+    "--style-box-shadow-distance-y": 4,
+    "--style-box-shadow-blur": 12,
+    "--style-box-shadow-spread": 0,
+    "--style-box-shadow-color": "rgba(0, 0, 0, 0.1)",
+    "--style-box-shadow-distance-x--unit": "px",
+    "--style-box-shadow-distance-y--unit": "px",
+    "--style-box-shadow-blur--unit": "px",
+    "--style-box-shadow-spread--unit": "px"
+  },
+  "attrs": {
+    "data-skip-shadow-settings": "false"
+  }
+}</code></pre>
+          </div>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>--style-box-shadow-distance-x</code></td>
+                <td>Horizontal offset</td>
+              </tr>
+              <tr>
+                <td><code>--style-box-shadow-distance-y</code></td>
+                <td>Vertical offset</td>
+              </tr>
+              <tr>
+                <td><code>--style-box-shadow-blur</code></td>
+                <td>Blur radius</td>
+              </tr>
+              <tr>
+                <td><code>--style-box-shadow-spread</code></td>
+                <td>Spread radius</td>
+              </tr>
+              <tr>
+                <td><code>--style-box-shadow-color</code></td>
+                <td>Shadow color (with alpha)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="borders">
+          <h2>Border Styles</h2>
+          <p>Apply borders using <code>data-style-guide-border</code>:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>Attribute</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Style 1</td>
+                <td><code>data-style-guide-border="style1"</code></td>
+              </tr>
+              <tr>
+                <td>Style 2</td>
+                <td><code>data-style-guide-border="style2"</code></td>
+              </tr>
+              <tr>
+                <td>Style 3</td>
+                <td><code>data-style-guide-border="style3"</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Border JSON Structure</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "params": {
+    "--style-border-style": "solid",
+    "--style-border-width": 1,
+    "--style-border-width--unit": "px",
+    "--style-border-color": "#e2e8f0"
+  }
+}</code></pre>
+          </div>
+
+          <h3>Border Style Values</h3>
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>solid</code></td>
+                <td>Solid line</td>
+              </tr>
+              <tr>
+                <td><code>dashed</code></td>
+                <td>Dashed line</td>
+              </tr>
+              <tr>
+                <td><code>dotted</code></td>
+                <td>Dotted line</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="corners">
+          <h2>Corner Styles</h2>
+          <p>Apply corner radius using <code>data-style-guide-corner</code>:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>Attribute</th>
+                <th>Typical Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Style 1 (Small)</td>
+                <td><code>data-style-guide-corner="style1"</code></td>
+                <td>4-6px radius</td>
+              </tr>
+              <tr>
+                <td>Style 2 (Medium)</td>
+                <td><code>data-style-guide-corner="style2"</code></td>
+                <td>8-12px radius</td>
+              </tr>
+              <tr>
+                <td>Style 3 (Large)</td>
+                <td><code>data-style-guide-corner="style3"</code></td>
+                <td>16-24px radius</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Corner JSON Structure</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "attrs": {
+    "style": { "border-radius": 8 },
+    "data-skip-corners-settings": "false"
+  },
+  "params": {
+    "border-radius--unit": "px"
+  }
+}</code></pre>
+          </div>
+
+          <h3>Separate Corner Radii</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span>JSON</span>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <pre><code class="language-json">{
+  "attrs": {
+    "style": {
+      "border-top-left-radius": 16,
+      "border-top-right-radius": 16,
+      "border-bottom-left-radius": 0,
+      "border-bottom-right-radius": 0
+    }
+  },
+  "params": {
+    "separate-corners": true,
+    "border-top-left-radius--unit": "px",
+    "border-top-right-radius--unit": "px",
+    "border-bottom-left-radius--unit": "px",
+    "border-bottom-right-radius--unit": "px"
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="data-skip">
+          <h2>data-skip-* Attributes</h2>
+          <p>Set these to <code>"false"</code> to enable CF editor panels:</p>
+
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>data-skip-shadow-settings</code></td>
+                <td>Enable shadow settings panel</td>
+              </tr>
+              <tr>
+                <td><code>data-skip-corners-settings</code></td>
+                <td>Enable corner radius panel</td>
+              </tr>
+              <tr>
+                <td><code>data-skip-background-settings</code></td>
+                <td>Enable background panel</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p>ClickFunnels Page Tree Documentation</p>
+    <p class="footer-meta">Reference for building CF2 pages programmatically via JSON</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" defer></script>
+
+</body>
+</html>
